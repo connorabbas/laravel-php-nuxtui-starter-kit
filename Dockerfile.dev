@@ -44,8 +44,6 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
     && apt-get autoremove -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-RUN npm install --global --prefix /usr/local @opencode/cli \
-    && npm cache clean --force
 COPY .devcontainer/.bashrc /home/www-data/.bashrc
 COPY .devcontainer/xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
 RUN mkdir -p /home/www-data \
@@ -58,4 +56,3 @@ RUN mkdir -p /home/www-data \
 USER www-data
 ENV HOME=/home/www-data
 WORKDIR /var/www/html
-RUN opencode --version
