@@ -1,128 +1,38 @@
 <script setup lang="ts">
 import { today } from '@internationalized/date'
 import { usePage } from '@inertiajs/vue3'
-import { computed, ref } from 'vue'
+import { computed, useId } from 'vue'
 import DatePicker from '@/components/DatePicker.vue'
 import DateRangePicker from '@/components/DateRangePicker.vue'
+import type { UserFilterDraft } from '@/composables/useUserFilters'
+import { verifiedFilterItems } from '@/utils/userPagination'
 
-const props = withDefaults(
-    defineProps<{
-        userFilterOptions: App.Data.FilterOptionData[]
-        verifiedFilterItems: App.Data.FilterOptionData[]
-        processing?: boolean
-    }>(),
-    {
-        processing: false,
-    },
-)
+defineProps<{
+    userFilterOptions: App.Data.FilterOptionData[]
+    activeFilterCount: number
+    processing: boolean
+}>()
 
 const emit = defineEmits<{
     apply: []
+    clear: []
 }>()
 
-const search = defineModel<string | null>('search', { required: true })
-const userIds = defineModel<string[] | null, string, string[], string[]>('userIds', {
-    required: true,
-    get: (value) => value ?? [],
-    set: (value) => (value.length > 0 ? value : null),
-})
-const verified = defineModel<boolean | null>('verified', { required: true })
-const verifiedAt = defineModel<string | null>('verifiedAt', { required: true })
-const createdFrom = defineModel<string | null>('createdFrom', { required: true })
-const createdUntil = defineModel<string | null>('createdUntil', { required: true })
+const draft = defineModel<UserFilterDraft>({ required: true })
+const open = defineModel<boolean>('open', { required: true })
 
+const formId = useId()
 const page = usePage()
-const isOpen = ref(false)
 const timeZone = computed(() => page.props.config.timezone)
 const maxFilterDate = computed(() => today(timeZone.value))
-const draftSearch = ref<string | null>(null)
-const draftUserIds = ref<string[]>([])
-const draftVerified = ref<boolean | null>(null)
-const draftVerifiedAt = ref<string | null>(null)
-const draftCreatedFrom = ref<string | null>(null)
-const draftCreatedUntil = ref<string | null>(null)
-
-const activeFilterCount = computed(() => {
-    let count = 0
-
-    if (search.value) {
-        count += 1
-    }
-
-    if (userIds.value.length > 0) {
-        count += 1
-    }
-
-    if (verified.value !== null) {
-        count += 1
-    }
-
-    if (verifiedAt.value) {
-        count += 1
-    }
-
-    if (createdFrom.value || createdUntil.value) {
-        count += 1
-    }
-
-    return count
-})
-
-function applyFilters(): void {
-    commitDraft()
-    emit('apply')
-    isOpen.value = false
-}
-
-function clearFilters(): void {
-    draftSearch.value = null
-    draftUserIds.value = []
-    draftVerified.value = null
-    draftVerifiedAt.value = null
-    draftCreatedFrom.value = null
-    draftCreatedUntil.value = null
-
-    commitDraft()
-
-    emit('apply')
-
-    isOpen.value = false
-}
-
-function updateOpen(open: boolean): void {
-    if (open) {
-        copyAppliedFiltersToDraft()
-    }
-
-    isOpen.value = open
-}
-
-function copyAppliedFiltersToDraft(): void {
-    draftSearch.value = search.value
-    draftUserIds.value = [...userIds.value]
-    draftVerified.value = verified.value
-    draftVerifiedAt.value = verifiedAt.value
-    draftCreatedFrom.value = createdFrom.value
-    draftCreatedUntil.value = createdUntil.value
-}
-
-function commitDraft(): void {
-    search.value = draftSearch.value
-    userIds.value = [...draftUserIds.value]
-    verified.value = draftVerified.value
-    verifiedAt.value = draftVerifiedAt.value
-    createdFrom.value = draftCreatedFrom.value
-    createdUntil.value = draftCreatedUntil.value
-}
 </script>
 
 <template>
     <USlideover
-        :open="isOpen"
+        v-model:open="open"
         title="Filter users"
         description="Choose filters, then apply them to refresh the results."
         :ui="{ footer: 'justify-end' }"
-        @update:open="updateOpen"
     >
         <UButton
             type="button"
@@ -147,13 +57,13 @@ function commitDraft(): void {
 
         <template #body>
             <form
-                id="user-filters"
+                :id="formId"
                 class="space-y-5"
-                @submit.prevent="applyFilters"
+                @submit.prevent="emit('apply')"
             >
                 <UFormField label="Search">
                     <UInput
-                        v-model.trim.nullable="draftSearch"
+                        v-model.trim.nullable="draft.search"
                         icon="i-lucide-search"
                         placeholder="Search name or email..."
                         class="w-full"
@@ -165,9 +75,9 @@ function commitDraft(): void {
                     description="This loads users as an illustrative multi-select filter. Large production datasets should use a remote-search selector."
                 >
                     <USelect
-                        v-model="draftUserIds"
+                        v-model="draft.userIds"
                         multiple
-                        :items="props.userFilterOptions"
+                        :items="userFilterOptions"
                         placeholder="Any user"
                         class="w-full"
                     />
@@ -175,9 +85,10 @@ function commitDraft(): void {
 
                 <UFormField label="Verification status">
                     <USelect
-                        v-model="draftVerified"
+                        :model-value="draft.verified ?? 'any'"
                         :items="verifiedFilterItems"
                         class="w-full"
+                        @update:model-value="draft.verified = typeof $event === 'boolean' ? $event : null"
                     />
                 </UFormField>
 
@@ -186,7 +97,7 @@ function commitDraft(): void {
                     description="Matches users verified on this exact day."
                 >
                     <DatePicker
-                        v-model="draftVerifiedAt"
+                        v-model="draft.verifiedAt"
                         :max-value="maxFilterDate"
                         :time-zone="timeZone"
                     />
@@ -194,8 +105,8 @@ function commitDraft(): void {
 
                 <UFormField label="Created">
                     <DateRangePicker
-                        v-model:start="draftCreatedFrom"
-                        v-model:end="draftCreatedUntil"
+                        v-model:start="draft.createdFrom"
+                        v-model:end="draft.createdUntil"
                         :max-value="maxFilterDate"
                         :time-zone="timeZone"
                     />
@@ -211,12 +122,12 @@ function commitDraft(): void {
                 variant="outline"
                 icon="i-lucide-rotate-ccw"
                 :disabled="processing"
-                @click="clearFilters"
+                @click="emit('clear')"
             />
 
             <UButton
                 type="submit"
-                form="user-filters"
+                :form="formId"
                 label="Apply filters"
                 icon="i-lucide-search"
                 :loading="processing"

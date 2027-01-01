@@ -3,10 +3,11 @@ import InertiaPagination from '@/components/InertiaPagination.vue'
 import UserCard from '@/components/UserCard.vue'
 import UserFiltersSlideover from '@/components/UserFiltersSlideover.vue'
 import { usePaginatedQuery } from '@/composables/usePaginatedQuery'
+import { useUserFilters } from '@/composables/useUserFilters'
 import AppLayout from '@/layouts/app/Index.vue'
 import type { LengthAwarePaginator } from '@/types'
 import { route } from '@/utils/route'
-import { userSortItems, verifiedFilterItems } from '@/utils/userPagination'
+import { userSortItems } from '@/utils/userPagination'
 
 const props = defineProps<{
     users: LengthAwarePaginator<App.Data.UserData>
@@ -24,6 +25,8 @@ const { applyQuery, processing, query, resetQuery, resultText, setPage, setPerPa
     only: ['users', 'query'],
     //scrollTo: '#users-directory-results'
 })
+
+const { activeFilterCount, applyFilters, clearFilters, filterDraft, filtersOpen } = useUserFilters(query, applyQuery)
 
 function setSort(value: App.Enums.UserSort): void {
     query.sort = value
@@ -82,16 +85,13 @@ function setSort(value: App.Enums.UserSort): void {
                                 </UFieldGroup>
 
                                 <UserFiltersSlideover
-                                    v-model:search="query.search"
-                                    v-model:user-ids="query.userIds"
-                                    v-model:verified="query.verified"
-                                    v-model:verified-at="query.verifiedAt"
-                                    v-model:created-from="query.createdFrom"
-                                    v-model:created-until="query.createdUntil"
+                                    v-model="filterDraft"
+                                    v-model:open="filtersOpen"
                                     :user-filter-options="userFilterOptions"
-                                    :verified-filter-items="verifiedFilterItems"
+                                    :active-filter-count="activeFilterCount"
                                     :processing="processing"
-                                    @apply="applyQuery"
+                                    @apply="applyFilters"
+                                    @clear="clearFilters"
                                 />
                             </div>
                         </div>

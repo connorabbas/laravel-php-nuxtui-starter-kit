@@ -10,7 +10,7 @@ export const userSortItems = [
 ] satisfies Array<{ label: string; value: App.Enums.UserSort }>
 
 export const verifiedFilterItems = [
-    { label: 'Any', value: null },
+    { label: 'Any status', value: 'any' },
     { label: 'Verified', value: true },
     { label: 'Unverified', value: false },
 ] satisfies App.Data.FilterOptionData[]

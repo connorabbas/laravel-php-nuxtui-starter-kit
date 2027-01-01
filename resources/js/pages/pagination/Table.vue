@@ -3,11 +3,12 @@ import InertiaPagination from '@/components/InertiaPagination.vue'
 import UserFiltersSlideover from '@/components/UserFiltersSlideover.vue'
 import { usePaginatedQuery } from '@/composables/usePaginatedQuery'
 import { useTableQuerySorting } from '@/composables/useTableQuerySorting'
+import { useUserFilters } from '@/composables/useUserFilters'
 import AppLayout from '@/layouts/app/Index.vue'
 import type { LengthAwarePaginator } from '@/types'
 import { formatDate } from '@/utils/date'
 import { route } from '@/utils/route'
-import { userTableSorting, verifiedFilterItems } from '@/utils/userPagination'
+import { userTableSorting } from '@/utils/userPagination'
 import type { TableColumn } from '@nuxt/ui'
 
 const props = defineProps<{
@@ -26,6 +27,8 @@ const { applyQuery, processing, query, resultText, setPage, setPerPage } = usePa
     only: ['users', 'query'],
     //scrollTo: '#users-results'
 })
+
+const { activeFilterCount, applyFilters, clearFilters, filterDraft, filtersOpen } = useUserFilters(query, applyQuery)
 
 const { setTableSorting, sortingIcon, tableSorting } = useTableQuerySorting({
     sort: () => query.sort,
@@ -74,16 +77,13 @@ const columns: TableColumn<App.Data.UserData>[] = [
                             <div />
 
                             <UserFiltersSlideover
-                                v-model:search="query.search"
-                                v-model:user-ids="query.userIds"
-                                v-model:verified="query.verified"
-                                v-model:verified-at="query.verifiedAt"
-                                v-model:created-from="query.createdFrom"
-                                v-model:created-until="query.createdUntil"
+                                v-model="filterDraft"
+                                v-model:open="filtersOpen"
                                 :user-filter-options="userFilterOptions"
-                                :verified-filter-items="verifiedFilterItems"
+                                :active-filter-count="activeFilterCount"
                                 :processing="processing"
-                                @apply="applyQuery"
+                                @apply="applyFilters"
+                                @clear="clearFilters"
                             />
                         </div>
                     </template>
