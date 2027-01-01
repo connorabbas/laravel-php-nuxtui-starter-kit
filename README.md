@@ -1,13 +1,13 @@
 # Laravel PHP Nuxt UI Starter Kit
 
 [![Laravel PHP](https://img.shields.io/badge/Laravel%20PHP-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/php)
-[![Inertia](https://img.shields.io/badge/Inertia-v3-3068F6?logo=inertia&logoColor=white)](https://inertiajs.com)
+[![Inertia](https://img.shields.io/badge/Inertia-v3-3068F6?logo=inertia&logoColor=white)](https://laravel.com/inertia)
 [![Vue](https://img.shields.io/badge/Vue-3-42B883?logo=vue.js&logoColor=white)](https://vuejs.org)
 [![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
 
 A Laravel PHP starter kit built with **Inertia.js + Vue 3 + TypeScript + Nuxt UI**.
 
-This Laravel PHP starter kit is inspired by [laravel/vue-starter-kit](https://github.com/laravel/vue-starter-kit) and [Nuxt UI's Laravel template](https://github.com/nuxt-ui-templates/starter-laravel), demonstrating how to use [Nuxt UI](https://ui.nuxt.com) in a [Laravel PHP](https://laravel.com/php) application using [Inertia.js](https://inertiajs.com/).
+This Laravel PHP starter kit is inspired by [laravel/vue-starter-kit](https://github.com/laravel/vue-starter-kit) and [Nuxt UI's Laravel template](https://github.com/nuxt-ui-templates/starter-laravel), demonstrating how to use [Nuxt UI](https://ui.nuxt.com) in a [Laravel PHP](https://laravel.com/php) application using [Inertia.js](https://laravel.com/inertia).
 
 ---
 
