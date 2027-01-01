@@ -26,8 +26,8 @@ createServer((page) => {
                 .use(head)
                 .use(ui)
         },
-    }).then(async (app) => {
-        const payload = await renderSSRHead(head)
+    }).then((app) => {
+        const payload = renderSSRHead(head)
         app.head.push(payload.headTags)
         return app
     })
