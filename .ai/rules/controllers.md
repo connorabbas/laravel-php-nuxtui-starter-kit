@@ -5,8 +5,13 @@ paths:
 
 # Controllers
 
-## Transform controller payloads into Data objects
-In controllers, transform models and structured Inertia payloads into Data objects before returning them. Simple scalar and list values may remain in the framework-required `Inertia::render(...)` prop map. For paginated props, transform items with paginator `through(...)` and add PHPDoc generics for the transformed paginator type.
+## Keep controllers focused on HTTP transport
+Read validated input, call a service, and return a response. Use only standard resource actions: `index`, `create`, `store`, `show`, `edit`, `update`, and `destroy`. Split distinct resources into separate controllers and extract helpers into services.
 
-## Use Inertia flash for application notifications
-For controller-driven application notifications, use `Inertia::flash()` instead of ad hoc Laravel session flash keys. Name keys `<color>_toast` for global toasts and `<color>_alert` for inline alerts, using `success`, `info`, `warning`, or `error`. Unknown prefixes intentionally fall back to `neutral` in the frontend flash utilities.
+Inject collaborators via promoted constructor properties or action parameters. Do not instantiate or resolve services inside an action or access them through service facades.
+
+## Transform structured Inertia props
+Convert models and structured props to Data objects before passing them to `Inertia::render(...)`. Simple scalars and lists may remain in the prop map. For paginated props, follow the [Data rules](data.md#organize-data-objects-by-domain).
+
+## Use Inertia flash and centralized error handling
+Use `Inertia::flash('<color>_toast', ...)` for global toasts and `Inertia::flash('<color>_alert', ...)` for inline alerts. Colors are `success`, `info`, `warning`, and `error`; unknown colors fall back to `neutral`. Reserve `flash_*` session keys for Blade; do not use ad hoc Inertia props for notifications. Abort or throw for HTTP errors; `bootstrap/app.php` handles presentation.

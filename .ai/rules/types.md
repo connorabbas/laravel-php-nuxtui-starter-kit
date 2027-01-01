@@ -5,5 +5,8 @@ paths:
 
 # Types
 
-## Maintain shared Inertia types and generated Data contracts
-Keep shared Inertia props in the hand-authored type modules and expose them through `@inertiajs/core` module augmentation in `globals.d.ts` so `usePage()` is typed globally. Use generated `App.Data.*` types for frontend-facing Data contracts and `LengthAwarePaginator<T>` from `@/types` for paginated props. Do not hand-edit generated declarations or the transformer manifest; regenerate them with `php artisan typescript:transform`.
+## Organize handwritten types by domain
+Keep shared vocabulary first in each domain file. Re-export handwritten domain modules from `types/index.d.ts` and consume them with `import type { ... } from '@/types'`.
+
+## Maintain shared and generated contracts
+Reserve `globals.d.ts` for global declarations and framework augmentation. Keep Inertia shared props and flash types aligned with the server. Never hand-edit generated declarations or the transformer manifest, or redeclare generated contracts; run `php artisan typescript:transform`.
