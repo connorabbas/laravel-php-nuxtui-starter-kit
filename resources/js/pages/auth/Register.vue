@@ -32,7 +32,7 @@ function submit(): void {
 <template>
     <AuthLayout
         title="Register"
-        description="Create an account to start using the Laravel starter template."
+        description="Create an account to start using the Laravel PHP starter template."
     >
         <div class="space-y-6">
             <div class="space-y-1 text-center">
