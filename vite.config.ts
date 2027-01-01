@@ -13,7 +13,7 @@ const generatedFiles = [
     'resources/js/utils/route.ts',
 ]
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
     // https://vite.dev/config/#using-environment-variables-in-config
     const env = loadEnv(mode, process.cwd(), '')
     const devPort = env.VITE_APP_PORT ? Number(env.VITE_APP_PORT) : 5173
@@ -105,8 +105,6 @@ export default defineConfig(({ mode }) => {
         preview: {
             port: devPort,
         },
-        ssr: {
-            noExternal: true, // bundle node server related files, so we don't need node_modules in production
-        },
+        ssr: isSsrBuild ? { noExternal: true } : undefined,
     }
 })

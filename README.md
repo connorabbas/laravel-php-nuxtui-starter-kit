@@ -212,11 +212,11 @@ No per-form toast plumbing is required for uncaught mutation errors.
 
 ## AI
 
-This starter kit intentionally does not ship with AI configuration files, since tool preferences vary among developers. That said, agentic tools like Cursor, Claude Code, OpenCode, Codex, etc. can significantly improve developer velocity. Use the MCP servers, skills, and project rules below to get the most out of them.
+This starter kit ships with shared project rules for coding agents. Configure the MCP servers and skills below in the agent of your choice.
 
 ### MCP & Skills
 
-When working with AI using this starter kit you should configure [Laravel Boost](https://laravel.com/php/docs/13.x/boost) and the official [Nuxt UI MCP Server](https://ui.nuxt.com/docs/getting-started/ai/mcp) to provide your coding agent with useful tools that can greatly improve accuracy and efficiency.
+Laravel Boost is included as a development dependency. After `composer install`, run `php artisan boost:install` to configure [Boost](https://laravel.com/docs/13.x/boost) for your coding agent. You can also configure the official [Nuxt UI MCP Server](https://ui.nuxt.com/docs/getting-started/ai/mcp).
 
 Nuxt UI also provides [Skills](https://ui.nuxt.com/docs/getting-started/ai/skills) that you should install:
 
@@ -226,32 +226,4 @@ npx skills add nuxt/ui
 
 ### Project Rules
 
-Laravel Boost v2.5+ project rules capture application-specific conventions in scoped Markdown files under `.ai/rules`. Boost maintains an index of each rule's applicable paths so agents load only the context relevant to the files they are working on.
-
-After configuring the Laravel Boost MCP server, send each prompt below to your agent. The agent will use Boost's `record-rule` tool to create the scoped rule files and update `.ai/rules/index.md`. Review and commit the generated `.ai/rules` directory so the conventions are shared with every teammate and coding agent.
-
-```text
-Remember this project rule for app/Data/**: Use Spatie Data objects for structured application and frontend-facing payloads. Mark frontend-facing Data classes with #[TypeScript] so `php artisan typescript:transform` emits matching TypeScript types. Run the transformer after changing Data classes or route signatures.
-
-Remember this project rule for app/**: Use typed Data objects or value objects for internal structured payloads; do not pass associative arrays between application layers. Flat/list arrays are allowed when documented with generics, for example `array<int, FooData>`. Associative arrays are allowed only at framework boundaries that require them, such as `Inertia::render(...)` props, Form Request rules and messages, configuration maps, and validation maps.
-
-Remember this project rule for app/Http/Controllers/**: In controllers, transform models and structured Inertia payloads into Data objects before returning them. Simple scalar and list values may remain in the framework-required `Inertia::render(...)` prop map. For paginated props, transform items with paginator `through(...)` and add PHPDoc generics for the transformed paginator type.
-
-Remember this project rule for app/Http/Controllers/**: For controller-driven application notifications, use `Inertia::flash()` instead of ad hoc Laravel session flash keys. Name keys `<color>_toast` for global toasts and `<color>_alert` for inline alerts, using `success`, `info`, `warning`, or `error`. Unknown prefixes intentionally fall back to `neutral` in the frontend flash utilities.
-
-Remember this project rule for app/Providers/FortifyServiceProvider.php: This provider may call `Inertia::flash()` for Fortify workflow notifications such as two-factor setup. Keep this as a narrow framework-integration exception to the normal controller-driven notification rule; session `status` remains reserved for Fortify authentication and verification state.
-
-Remember this project rule for app/Http/Middleware/**: The shared Inertia `auth.user` prop is `App\Data\UserData|null`. Keep `HandleInertiaRequests` and the frontend Inertia type declarations aligned when the authenticated user payload changes.
-
-Remember this project rule for resources/js/components/**: Server-driven toasts are rendered centrally from `resources/js/components/AppRoot.vue`, and inline flash messages are rendered by `FlashAlerts.vue`. Page-level success callbacks may reset local UI state, but should not duplicate server mutation-success toasts.
-
-Remember this project rule for resources/js/types/**: Keep shared Inertia props in the hand-authored type modules and expose them through `@inertiajs/core` module augmentation in `globals.d.ts` so `usePage()` is typed globally. Use generated `App.Data.*` types for frontend-facing Data contracts and `LengthAwarePaginator<T>` from `@/types` for paginated props. Do not hand-edit generated declarations or the transformer manifest; regenerate them with `php artisan typescript:transform`.
-
-Remember this project rule for resources/js/**: Import `route` from `@/utils/route` in Vue and TypeScript files for named application routes. Do not rely on a global route helper or controller-provided route tables for normal frontend navigation. Regenerate the helper with `php artisan typescript:transform` after route signature changes; do not edit it directly.
-
-Remember this project rule for resources/js/pages/**/*.vue: Rely on the `@inertiajs/core` module augmentation in `resources/js/types/globals.d.ts` so `usePage()` automatically includes `SharedPageProps`; do not redeclare shared props or add a generic solely for them. Declare page-specific component props with `defineProps`, using generated `App.Data.*` types for structured payloads and `LengthAwarePaginator<App.Data.FooData>` from `@/types` for paginated Data objects.
-
-Remember this project rule for resources/js/**/*.vue: Activate the `nuxt-ui` skill and consult the Nuxt UI MCP Vue component docs before adding or changing UI. Prefer Nuxt UI catalog components for controls, overlays, tables, forms, navigation, and layout primitives. Custom composition, branding components, and semantic HTML are allowed when Nuxt UI does not provide the needed structure.
-
-Remember this project rule for resources/js/**: This is a Laravel Inertia Vue application, not a Nuxt application. Use Nuxt UI components that work in regular Vue apps and reference the Vue component APIs from the Nuxt UI MCP docs rather than Nuxt-only app patterns.
-```
+Custom [project rules](.ai/rules/index.md) ship with the starter kit and help coding agents follow its conventions. The index shows which rules apply to the files an agent is working on.
