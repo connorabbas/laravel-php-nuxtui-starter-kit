@@ -10,7 +10,7 @@ test('guests are redirected to the login page', function () {
     $response->assertRedirect(route('login', absolute: false));
 });
 
-test('authenticated users can visit the dashboard', function () {
+test('users with verified email addresses can visit the dashboard', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
@@ -19,11 +19,10 @@ test('authenticated users can visit the dashboard', function () {
         ->assertInertia(fn (Assert $page) => $page->component('Dashboard', false));
 });
 
-test('authenticated users do not need email verification to visit the dashboard', function () {
+test('users with unverified email addresses are redirected to the verification notice', function () {
     $user = User::factory()->unverified()->create();
 
     $this->actingAs($user)
         ->get(route('dashboard', absolute: false))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('Dashboard', false));
+        ->assertRedirectToRoute('verification.notice');
 });

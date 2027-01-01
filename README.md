@@ -1,19 +1,19 @@
-# Laravel Nuxt UI Starter Kit
+# Laravel PHP Nuxt UI Starter Kit
 
-[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
-[![Inertia](https://img.shields.io/badge/Inertia-v3-3068F6?logo=inertia&logoColor=white)](https://inertiajs.com)
+[![Laravel PHP](https://img.shields.io/badge/Laravel%20PHP-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/php)
+[![Inertia](https://img.shields.io/badge/Inertia-v3-3068F6?logo=inertia&logoColor=white)](https://laravel.com/inertia)
 [![Vue](https://img.shields.io/badge/Vue-3-42B883?logo=vue.js&logoColor=white)](https://vuejs.org)
 [![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
 
-A Laravel starter kit built with **Inertia.js + Vue 3 + TypeScript + Nuxt UI**.
+A Laravel PHP starter kit built with **Inertia.js + Vue 3 + TypeScript + Nuxt UI**.
 
-This Laravel starter kit is inspired by [laravel/vue-starter-kit](https://github.com/laravel/vue-starter-kit) and [Nuxt UI's Laravel template](https://github.com/nuxt-ui-templates/starter-laravel), demonstrating how to use [Nuxt UI](https://ui.nuxt.com) in a [Laravel](https://laravel.com/) application using [Inertia.js](https://inertiajs.com/).
+This Laravel PHP starter kit is inspired by [laravel/vue-starter-kit](https://github.com/laravel/vue-starter-kit) and [Nuxt UI's Laravel template](https://github.com/nuxt-ui-templates/starter-laravel), demonstrating how to use [Nuxt UI](https://ui.nuxt.com) in a [Laravel PHP](https://laravel.com/php) application using [Inertia.js](https://laravel.com/inertia).
 
 ---
 
 ## Features
 
-- Laravel 13 + PHP 8.5+
+- Laravel 13 (PHP 8.5+)
 - Inertia.js v3
 - Vue 3 with TypeScript (`strict: true`)
 - Nuxt UI v4 components and theming
@@ -77,7 +77,7 @@ php artisan key:generate
 php artisan migrate
 ```
 
-Start development (Laravel server, queue worker, logs, Vite in one command):
+Start development (Laravel PHP server, queue worker, logs, Vite in one command):
 
 ```bash
 composer run dev
@@ -216,7 +216,7 @@ This starter kit ships with shared project rules for coding agents. Configure th
 
 ### MCP & Skills
 
-Laravel Boost is included as a development dependency. After `composer install`, run `php artisan boost:install` to configure [Boost](https://laravel.com/docs/13.x/boost) for your coding agent. You can also configure the official [Nuxt UI MCP Server](https://ui.nuxt.com/docs/getting-started/ai/mcp).
+Laravel Boost is included as a development dependency. After `composer install`, run `php artisan boost:install` to configure [Boost](https://laravel.com/php/docs/13.x/boost) for your coding agent. You can also configure the official [Nuxt UI MCP Server](https://ui.nuxt.com/docs/getting-started/ai/mcp).
 
 Nuxt UI also provides [Skills](https://ui.nuxt.com/docs/getting-started/ai/skills) that you should install:
 

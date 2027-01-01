@@ -13,7 +13,7 @@ class HandleInertiaRequests extends Middleware
     /**
      * The root template that's loaded on the first page visit.
      *
-     * @see https://inertiajs.com/server-side-setup#root-template
+     * @see https://laravel.com/inertia/docs/server-side-setup#root-template
      *
      * @var string
      */
@@ -22,7 +22,7 @@ class HandleInertiaRequests extends Middleware
     /**
      * Define the props that are shared by default.
      *
-     * @see https://inertiajs.com/shared-data
+     * @see https://laravel.com/inertia/docs/shared-data
      *
      * @return array<string, mixed>
      */

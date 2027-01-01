@@ -15,7 +15,7 @@ import AppLayout from '@/layouts/app/Index.vue'
 
             <UPageBody>
                 <UPageCard
-                    title="Welcome to the Laravel + Nuxt UI Starter Kit"
+                    title="Welcome to the Laravel PHP + Nuxt UI Starter Kit"
                     description="You are logged in!"
                     variant="subtle"
                 />
