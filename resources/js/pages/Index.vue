@@ -5,12 +5,12 @@ import DefaultLayout from '@/layouts/Default.vue'
 <template>
     <DefaultLayout
         title="Home"
-        description="A Laravel starter kit with Inertia, Vue, TypeScript and Nuxt UI."
+        description="A Laravel PHP starter kit with Inertia, Vue, TypeScript and Nuxt UI."
     >
         <div>
             <UPageHero
-                title="Laravel Nuxt UI Starter Kit"
-                description="A Laravel starter kit with Inertia, Vue, TypeScript and Nuxt UI."
+                title="Laravel PHP Nuxt UI Starter Kit"
+                description="A Laravel PHP starter kit with Inertia, Vue, TypeScript and Nuxt UI."
                 :links="[
                     {
                         label: 'Get started',
@@ -77,8 +77,8 @@ import DefaultLayout from '@/layouts/Default.vue'
 
             <UPageSection>
                 <UPageCTA
-                    title="Ready to build your next Laravel app?"
-                    description="Join thousands of developers building with Laravel and Nuxt UI. Get this template and start shipping today."
+                    title="Ready to build your next Laravel PHP app?"
+                    description="Join thousands of developers building with Laravel PHP and Nuxt UI. Get this template and start shipping today."
                     variant="subtle"
                     :links="[
                         {
