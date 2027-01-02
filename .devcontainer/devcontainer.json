@@ -4,12 +4,10 @@
     "dockerComposeFile": [
         "../docker-compose.dev.yml"
     ],
+    "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/initializeCommand.sh"],
+    "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "service": "laravel",
     "workspaceFolder": "/var/www/html",
-    "mounts": [
-        "type=bind,source=${localEnv:HOME}/.ssh,target=/home/www-data/.ssh,readonly",
-        "type=bind,source=${localEnv:HOME}/.gitconfig,target=/home/www-data/.gitconfig,readonly",
-    ],
     "customizations": {
         "vscode": {
             "extensions": [
@@ -68,6 +66,5 @@
         }
     },
     "remoteUser": "www-data",
-    "shutdownAction": "stopCompose",
-    "postCreateCommand": "chown -R 1000:1000 /var/www/html 2>/dev/null || true"
+    "shutdownAction": "none"
 }
