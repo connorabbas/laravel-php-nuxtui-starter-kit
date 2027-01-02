@@ -12,7 +12,7 @@ const props = defineProps<{
 
 const navMenuItems: NavigationMenuItem[] = [
     {
-        label: 'Laravel Docs',
+        label: 'Laravel PHP Docs',
         icon: 'i-lucide-book-open',
         to: 'https://laravel.com/php/docs/13.x',
         target: '_blank',
