@@ -8,11 +8,11 @@ const props = withDefaults(
         description?: string
     }>(),
     {
-        description: 'A Laravel starter kit with Inertia, Vue, TypeScript and Nuxt UI.',
+        description: 'A Laravel PHP starter kit with Inertia, Vue, TypeScript and Nuxt UI.',
     },
 )
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel Nuxt UI Starter'
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel PHP Nuxt UI Starter'
 
 const openGraphTitle = computed(() => props.title || appName)
 </script>
