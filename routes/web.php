@@ -17,7 +17,7 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
-    })->name('dashboard');
+    })->middleware('verified')->name('dashboard');
 
     Route::get('/pagination/basic/table', BasicPaginationTableController::class)->name('pagination.basic.table');
     Route::get('/pagination/basic/cards', BasicPaginationCardsController::class)->name('pagination.basic.cards');

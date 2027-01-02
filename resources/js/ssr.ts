@@ -8,7 +8,7 @@ import { createSSRApp, h } from 'vue'
 import type { DefineComponent } from 'vue'
 import AppRoot from '@/components/AppRoot.vue'
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel Nuxt UI Starter'
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel PHP Nuxt UI Starter'
 
 createServer((page) => {
     const head = createHead()
@@ -26,8 +26,8 @@ createServer((page) => {
                 .use(head)
                 .use(ui)
         },
-    }).then(async (app) => {
-        const payload = await renderSSRHead(head)
+    }).then((app) => {
+        const payload = renderSSRHead(head)
         app.head.push(payload.headTags)
         return app
     })
